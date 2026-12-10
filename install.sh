@@ -18,8 +18,22 @@ RED='linear-gradient(135deg, #ff5a64, #f72a36)'
 YELLOW='linear-gradient(135deg, #ffd52e, #f6bd08)'
 GREEN='linear-gradient(135deg, #12d657, #02bd40)'
 
+# backup existing gtk.css files before modifying
+for v in gtk-4.0 gtk-3.0; do
+    css_file="$HOME/.config/$v/gtk.css"
+    bak_file="$HOME/.config/$v/gtk.css.gnodots-bak"
+    if [ -f "$css_file" ] && [ ! -f "$bak_file" ]; then
+        cp "$css_file" "$bak_file"
+    fi
+    # remove previous GnoDots block if re-running install.sh
+    if [ -f "$css_file" ]; then
+        sed -i '/\/\* >>> GnoDots START >>> \*\//,/\/\* <<< GnoDots END <<< \*\//d' "$css_file"
+    fi
+done
+
 # GTK 4
-cat > ~/.config/gtk-4.0/gtk.css <<EOF
+cat >> ~/.config/gtk-4.0/gtk.css <<EOF
+/* >>> GnoDots START >>> */
 windowcontrols {
     background-color: alpha(@theme_fg_color, 0.10);
     border: none;
@@ -61,10 +75,12 @@ windowcontrols > button.maximize:hover > image { background-image: url("mac-butt
 windowcontrols > button:hover { transform: scale(1.18); }
 /* Press: Shrink */
 windowcontrols > button:active { transform: scale(0.88); }
+/* <<< GnoDots END <<< */
 EOF
 
 # GTK 3
-cat > ~/.config/gtk-3.0/gtk.css <<EOF
+cat >> ~/.config/gtk-3.0/gtk.css <<EOF
+/* >>> GnoDots START >>> */
 headerbar button.titlebutton,
 .titlebar button.titlebutton {
     min-width: 14px;
@@ -92,6 +108,7 @@ headerbar button.titlebutton.maximize:hover, .titlebar button.titlebutton.maximi
 
 button.titlebutton:hover  { min-width: 17px; min-height: 17px; }
 button.titlebutton:active { min-width: 12px; min-height: 12px; }
+/* <<< GnoDots END <<< */
 EOF
 
 # buttons on the left
