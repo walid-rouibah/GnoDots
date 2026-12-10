@@ -20,6 +20,16 @@ A clean macOS-style window control button theme for **GNOME** (GTK 3 & GTK 4), n
 
 3. **Log out** and **log back in** to apply the changes.
 
+## Flatpak Apps
+
+Flatpak apps do not read GTK config files automatically. To allow them to use GnoDots, run this command once:
+
+```bash
+flatpak override --user --filesystem=xdg-config/gtk-3.0:ro --filesystem=xdg-config/gtk-4.0:ro
+```
+
+Then restart your Flatpak apps.
+
 ## Uninstall
 
 To restore the default GNOME buttons:
