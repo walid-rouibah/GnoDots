@@ -1,3 +1,4 @@
+
 # GnoDots
 
 A clean macOS-style window control button theme for **GNOME** (GTK 3 & GTK 4), nested inside a sleek pill container with smooth hover and tactile press animations.
@@ -8,7 +9,7 @@ A clean macOS-style window control button theme for **GNOME** (GTK 3 & GTK 4), n
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/walid-rouibah/GnoDots.git](https://github.com/walid-rouibah/GnoDots.git)
+   git clone https://github.com/walid-rouibah/GnoDots.git
    cd GnoDots
    ```
 
@@ -17,6 +18,8 @@ A clean macOS-style window control button theme for **GNOME** (GTK 3 & GTK 4), n
    chmod +x install.sh
    ./install.sh
    ```
+
+   **Note:** Any previous customizations in your `gtk.css` files are automatically preserved and saved. They will not be lost when installing GnoDots.
 
 3. **Log out** and **log back in** to apply the changes.
 
@@ -32,12 +35,13 @@ Then restart your Flatpak apps.
 
 ## Uninstall
 
-To restore the default GNOME buttons:
+To restore the default GNOME buttons and recover your previous `gtk.css` settings, run the included `uninstall.sh` script:
 
 ```bash
-gsettings reset org.gnome.desktop.wm.preferences button-layout
-rm -rf ~/.config/gtk-4.0/gtk.css ~/.config/gtk-4.0/mac-buttons
-rm -rf ~/.config/gtk-3.0/gtk.css ~/.config/gtk-3.0/mac-buttons
+chmod +x uninstall.sh
+./uninstall.sh
 ```
 
-Then log out and log back in.
+The script automatically restores the default GNOME window buttons and your previous `gtk.css` configurations.
+
+Then **log out** and **log back in** to apply the changes.
