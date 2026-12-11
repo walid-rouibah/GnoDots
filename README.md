@@ -1,47 +1,57 @@
-
 # GnoDots
 
-A clean macOS-style window control button theme for **GNOME** (GTK 3 & GTK 4), nested inside a sleek pill container with smooth hover and tactile press animations.
+macOS-style window buttons for GNOME, inside a round pill, with hover and press animations.
 
 ![GnoDots Preview](preview.gif)
 
-## Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/walid-rouibah/GnoDots.git
-   cd GnoDots
-   ```
-
-2. **Run the installer:**
-   ```bash
-   chmod +x install.sh
-   ./install.sh
-   ```
-
-   **Note:** Any previous customizations in your `gtk.css` files are automatically preserved and saved. They will not be lost when installing GnoDots.
-
-3. **Log out** and **log back in** to apply the changes.
-
-## Flatpak Apps
-
-Flatpak apps do not read GTK config files automatically. To allow them to use GnoDots, run this command once:
+## Install
 
 ```bash
-flatpak override --user --filesystem=xdg-config/gtk-3.0:ro --filesystem=xdg-config/gtk-4.0:ro
+git clone https://github.com/walid-rouibah/GnoDots.git
+cd GnoDots
+chmod +x install.sh uninstall.sh
+./install.sh
 ```
 
-Then restart your Flatpak apps.
+Then log out and log in again. If Firefox was open, restart it.
+
+A backup of your old settings is saved automatically.
+
+## Where it works
+
+| App | Result |
+|---|---|
+| GNOME apps, Flatpak GTK apps | Full |
+| Firefox | Full |
+| Brave, Chrome, Chromium, Edge | Colors only, no pill and no animation |
+| VS Code, Telegram, Ubuntu App Center | No |
+
+Some apps draw their own buttons, so GnoDots cannot change them.
+
+**Firefox:** if nothing changes, go to Customize toolbar and untick "Title Bar".
+
+**Brave and Chrome:** go to Settings, Appearance, and choose the GTK theme.
 
 ## Uninstall
 
-To restore the default GNOME buttons and recover your previous `gtk.css` settings, run the included `uninstall.sh` script:
+Go back to how things were before:
 
 ```bash
-chmod +x uninstall.sh
 ./uninstall.sh
 ```
 
-The script automatically restores the default GNOME window buttons and your previous `gtk.css` configurations.
+Remove only GnoDots:
 
-Then **log out** and **log back in** to apply the changes.
+```bash
+./uninstall.sh --clean
+```
+
+Then log out and log in again.
+
+## Delete the backup (optional)
+
+Only do this if you want to keep GnoDots:
+
+```bash
+rm -rf ~/.local/share/gnodots
+```
